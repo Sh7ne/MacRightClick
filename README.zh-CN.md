@@ -48,6 +48,8 @@
 
 我知道 Finder 的右键菜单里按住 **Option** 会把 **拷贝** 变成 **拷贝为路径名**。它当然能用，但我连 Option 都不想按。这件事简单到应该一只手就能做完：选中文件、右键、点击 **Copy Path**。
 
+在已挂载的 NAS 共享文件夹或外接硬盘上，同样点击带双页图标的 **复制路径**。复制的是这台 Mac 上的完整路径，例如 `/Volumes/Video/项目 A/片段.mov`。多选文件或文件夹时，每行一个路径。新挂载的卷会自动生效。
+
 <p align="center">
   <img src="./assets/readme/workflow.svg" width="100%" alt="在 Finder 中选中文件并右键，本地完成模拟器导入、路径复制或文件转换。">
 </p>
@@ -77,7 +79,7 @@
 
 从 [GitHub Releases](https://github.com/Sh7ne/MacRightClick/releases/latest) 下载最新 DMG，打开后将 **MacRightClick.app** 拖入 **Applications**。
 
-请使用 **v1.1.0 或更高版本**，以获得模拟器导入、本地化菜单及新图标。
+要在已挂载的 NAS 共享目录和外接硬盘上使用「复制路径」，请安装 **v1.1.1 或更高版本**。
 
 然后启用 Finder 扩展：
 
@@ -117,6 +119,11 @@ Mac RightClick 对数据的态度很简单：
 - 读取素材或向“下载”“桌面”“文稿”等受保护目录写入结果时，macOS 可能请求文件访问权限；请允许访问待处理文件所在的目录。
 
 ## 版本记录
+
+### [v1.1.1](https://github.com/Sh7ne/MacRightClick/releases/tag/v1.1.1) · 2026-12-30
+
+- **复制路径** 现已支持挂载的 NAS 共享目录和外接硬盘。挂载、弹出或重命名卷后，扩展会自动更新。
+- 右键点击 `/Volumes` 下的文件时，菜单无需等待网络返回媒体类型信息。
 
 ### [v1.1.0](https://github.com/Sh7ne/MacRightClick/releases/tag/v1.1.0) · 2026-09-16
 

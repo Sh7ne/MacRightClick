@@ -48,6 +48,8 @@ Test a photo picker, video editor, or media workflow with your own files. Select
 
 Finder already lets you hold **Option** in its contextual menu to reveal **Copy as Pathname**. That works, but I do not want to press Option either. This operation is so simple it deserves a one-handed flow from start to finish: select the file, right-click it, choose **Copy Path**.
 
+On a mounted NAS share or external drive, use the same **Copy Path** item with the two-page icon. It copies the path as your Mac sees it, such as `/Volumes/Video/Project A/Clip.mov`. Select several files or folders to copy one path per line. The extension picks up newly mounted volumes automatically.
+
 <p align="center">
   <img src="./assets/readme/workflow.svg" width="100%" alt="Select files in Finder, right-click, and import media to Simulator, copy paths, or convert files locally.">
 </p>
@@ -77,7 +79,7 @@ Finder already lets you hold **Option** in its contextual menu to reveal **Copy 
 
 Download the [latest release DMG](https://github.com/Sh7ne/MacRightClick/releases/latest), open it, and drag **MacRightClick.app** into **Applications**.
 
-Use **v1.1.0 or later** for simulator import, localized menus, and the updated app icon.
+Use **v1.1.1 or later** for Copy Path on mounted NAS shares and external drives.
 
 Then enable the Finder extension:
 
@@ -117,6 +119,11 @@ Mac RightClick is intentionally boring about data:
 - macOS may ask for file access when reading media or writing output in protected folders such as Downloads, Desktop, or Documents. Allow access to the folder containing the files you want to process.
 
 ## Changelog
+
+### [v1.1.1](https://github.com/Sh7ne/MacRightClick/releases/tag/v1.1.1) · 2026-12-30
+
+- **Copy Path** now works on mounted NAS shares and external drives. Finder picks up mounts, unmounts, and volume renames automatically.
+- Opening the menu on files under `/Volumes` no longer waits for a media metadata lookup over the network.
 
 ### [v1.1.0](https://github.com/Sh7ne/MacRightClick/releases/tag/v1.1.0) · 2026-09-16
 

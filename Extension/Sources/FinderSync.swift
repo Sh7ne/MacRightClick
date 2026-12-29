@@ -7,7 +7,26 @@ final class FinderSync: FIFinderSync {
 
     override init() {
         super.init()
-        FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/", isDirectory: true)]
+        let center = NSWorkspace.shared.notificationCenter
+        for event in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification, NSWorkspace.didRenameVolumeNotification] {
+            center.addObserver(self, selector: #selector(volumesChanged(_:)), name: event, object: nil)
+        }
+        refreshDirectories()
+    }
+
+    @objc private func volumesChanged(_ notification: Notification) {
+        refreshDirectories()
+    }
+
+    private func refreshDirectories() {
+        // Finder Sync does not follow the startup volume across mount points.
+        let controller = FIFinderSyncController.default()
+        let volumes = FileManager.default.mountedVolumeURLs(
+            includingResourceValuesForKeys: nil, options: .skipHiddenVolumes
+        )
+        var roots = volumes.map { Set($0) } ?? controller.directoryURLs ?? []
+        roots.insert(URL(fileURLWithPath: "/", isDirectory: true))
+        controller.directoryURLs = roots
     }
 
     override func menu(for menuKind: FIMenuKind) -> NSMenu? {
@@ -166,8 +185,11 @@ final class FinderSync: FIFinderSync {
     private func isSimulatorMedia(_ url: URL) -> Bool {
         guard url.isFileURL else { return false }
 
-        let resourceValues = try? url.resourceValues(forKeys: [.contentTypeKey])
-        let contentType = resourceValues?.contentType ?? UTType(filenameExtension: url.pathExtension)
+        // Avoid a synchronous network metadata request while Finder waits for the menu.
+        let typeFromName = UTType(filenameExtension: url.pathExtension)
+        let contentType = url.path.hasPrefix("/Volumes/")
+            ? typeFromName
+            : (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType) ?? typeFromName
         guard let contentType else { return false }
 
         return contentType.conforms(to: .image) ||
